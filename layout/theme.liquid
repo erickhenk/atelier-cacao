@@ -39,6 +39,49 @@
   </head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+
+  {% assign maintenance_mode = true %}
+
+{% if maintenance_mode %}
+  <style>
+    .maintenance-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 30px;
+      box-sizing: border-box;
+      background: #171717;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    .maintenance-page h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      margin-bottom: 15px;
+    }
+
+    .maintenance-page p {
+      color: #cccccc;
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 500px;
+    }
+  </style>
+
+  <div class="maintenance-page">
+    <h1>We'll be back soon!</h1>
+    <p>
+      Our website is temporarily unavailable
+      while we make some improvements.
+    </p>
+    <p>Thank you for your patience.</p>
+  </div>
+
+{% else %}
+
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
 
     {% render 'chat-drawer' %}
@@ -140,5 +183,7 @@
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}
+
+  {% endif %}
   </body>
 </html>
